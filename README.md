@@ -5,6 +5,8 @@
 ![Engines](https://img.shields.io/badge/Engines-Unreal_%7C_Unity_%7C_Godot_%7C_Web-orange?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
+[English summary](README.en.md) · [案例研究](docs/case-study-asmr3drunner.md) · [路线图](docs/roadmap.md)
+
 > 一套面向**独立游戏开发者（Solo Dev）与敏捷游戏团队**的 AI 原生游戏研发标准作业程序（SOP）。涵盖从灵感立项、灰盒原型、MCP 驱动的 3D/引擎自动化管线，到测试打磨与全球发行的完整闭环。
 
 ---
@@ -243,6 +245,32 @@ AI 直接生成的原始 3D 网格（通常为高密度三角面、UV 碎片化�
 - [`templates/AGENTS.md`](./templates/AGENTS.md) —— 放在游戏工程根目录的 **AI Agent 研发宪章模板**（约束架构规范、命名标准与 MCP 操作安全边界）
 - [`templates/GDD_TEMPLATE.md`](./templates/GDD_TEMPLATE.md) —— 面向 AI 协作时代的**轻量化敏捷游戏设计文档（GDD）模板**
 - [`checklists/RELEASE_CHECKLIST.md`](./checklists/RELEASE_CHECKLIST.md) —— 从立项灰盒到资产入库、上线合规的**全阶段质量门禁检查清单**
+
+
+## 真实案例：《ASMR3DRunner》
+
+本工作流已在一款 3D ASMR 跑酷原型上完整跑通：人类负责策划决策、
+问题定位与验收，AI 按指令生成与修改代码、产出资产初稿，每阶段
+提交评审后推进。两关主题关卡已完成为可玩原型（第三关纸面方案
+阶段），第 1 关迭代至 v17，公网试玩版可直接体验（横屏）：
+https://asmr3drunner-r7.ttong0049.workers.dev/
+
+完整复盘见 [docs/case-study-asmr3drunner.md](docs/case-study-asmr3drunner.md)。
+
+## 可运行示例
+
+`examples/` 下是标准库 Python 实现、带单元测试与 CI 的小工具：
+
+- `validate_game_config.py` —— 校验数据驱动配置表：重复 ID、
+  断链引用、负数异常值（阶段 6 的自动化 QA 最小实现）。
+- `monte_carlo_balance.py` —— 蒙特卡洛战斗平衡仿真，在写引擎
+  代码前先跑数值（阶段 1）。
+
+```bash
+python examples/validate_game_config.py examples/sample_config.json
+python examples/monte_carlo_balance.py --runs 10000 --seed 42
+python -m unittest discover -s tests -v
+```
 
 ---
 
